@@ -1,0 +1,19 @@
+<script>
+  // استخرج الـaccess token من URL
+  const hash = window.location.hash.substring(1);
+  const params = new URLSearchParams(hash);
+  const token = params.get('access_token');
+
+  if(token){
+    fetch('https://discord.com/api/users/@me', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+    .then(res => res.json())
+    .then(user => {
+      console.log(user); // هنا بيانات المستخدم
+      document.body.innerHTML = `<h1>مرحباً ${user.username}</h1>`;
+    });
+  } else {
+    document.body.innerHTML = `<h1>حدث خطأ في تسجيل الدخول</h1>`;
+  }
+</script>

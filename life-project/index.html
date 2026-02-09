@@ -1355,12 +1355,53 @@
         console.log('%cمرحباً بك في سيرفر LIFE M  ', 'color: #ff7b00; font-size: 16px;');
         console.log('%cانضم إلينا على Discord: https://discord.gg/https://discord.gg/zAJujSGab3', 'color: #5865F2; font-size: 14px;');
     </script>
+
+
+
+<script>
+const clientId = "1364652026205573132";
+const redirectUri = window.location.origin + "/.netlify/functions/discord-callback";
+
+// عند الضغط على الزر
+document.getElementById("discord-login").addEventListener("click", () => {
+  const discordUrl = `https://discord.com/oauth2/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=identify`;
+  window.location.href = discordUrl;
+});
+
+// تحقق إذا عاد Discord مع "code" في الرابط
+const params = new URLSearchParams(window.location.search);
+const code = params.get("code");
+
+if (code) {
+  fetch(`/.netlify/functions/discord-callback?code=${code}`)
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("user-info").innerHTML = html;
+      // إزالة الـ code من URL
+      window.history.replaceState({}, document.title, "/");
+    })
+    .catch(err => console.error(err));
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </body>
 </html>
 
 
 
-<a href="https://discord.com/oauth2/authorize?client_id=1364652026205573132&response_type=code&redirect_uri=https://life-m.netlify.app/.netlify/functions/discord-callback&scope=identify email">
-    <button>تسجيل الدخول عبر Discord</button>
-</a>
+
 

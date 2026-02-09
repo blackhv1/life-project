@@ -1,43 +1,39 @@
-const fetch = require("node-fetch");
+import fetch from "node-fetch";
 
-exports.handler = async (event) => {
-  try {
-    const code = event.queryStringParameters.code;
+export async function handler(event) {
+  const code = event.queryStringParameters.code;
 
-    const data = new URLSearchParams({
-      client_id: "1364652026205573132",
-      client_secret: "lj0sdexSBMvYIRaKnqugHM1oRWqSVc06",
-      grant_type: "authorization_code",
-      code: code,
-      redirect_uri: "https://life-m.netlify.app/.netlify/functions/discord-callback",
-      scope: "identify email"
-    });
+  if (!code) return { statusCode: 400, body: "No code provided" };
 
-    const tokenResponse = await fetch("https://discord.com/api/oauth2/token", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: data
-    });
+  const data = new URLSearchParams();
+  data.append("client_id", "1364652026205573132");
+  data.append("client_secret", "lj0sdexSBMvYIRaKnqugHM1oRWqSVc06");
+  data.append("grant_type", "authorization_code");
+  data.append("code", code);
+  data.append("redirect_uri", "https://life-m.netlify.app/.netlify/functions/discord-callback");
 
-    const token = await tokenResponse.json();
+  const tokenRes = await fetch("https://discord.com/api/oauth2/token", {
+    method: "POST",
+    body: data,
+    headers: { "Content-Type": "application/x-www-form-urlencoded" }
+  });
+  const tokenData = await tokenRes.json();
 
-    const userResponse = await fetch("https://discord.com/api/users/@me", {
-      headers: {
-        Authorization: `Bearer ${token.access_token}`
-      }
-    });
+  if (!tokenData.access_token) return { statusCode: 400, body: "Failed to get access token" };
 
-    const user = await userResponse.json();
+  const userRes = await fetch("https://discord.com/api/users/@me", {
+    headers: { Authorization: `Bearer ${tokenData.access_token}` }
+  });
+  const user = await userRes.json();
 
-    return {
-      statusCode: 200,
-      body: JSON.stringify(user),
-    };
-
-  } catch (err) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: "Auth failed", details: err.message }),
-    };
-  }
-};
+  return {
+    statusCode: 200,
+    headers: { "Content-Type": "text/html" },
+    body: `
+      <div style="color:white;">
+        <img src="https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=128" style="border-radius:50%">
+        <h2>${user.username}#${user.discriminator}</h2>
+      </div>
+    `
+  };
+}
