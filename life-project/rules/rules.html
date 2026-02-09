@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قوانين LIFE M </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        :root {
+         --primary-color: #ff9100;      
+         --primary-dark: #a65000;       
+         --primary-light: #ff9e66;      
+    
+         --bg-dark: #0A0A0A;          
+         --bg-darker: #050505;          
+         --card-bg: #141517;           
+    
+         --border-color: #1E2A2C;      
+    
+         --text-light: #FFFFFF;         
+         --text-muted: #A8B0B3;         
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 136, 0, 0.2);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: rgba(15, 15, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        header.scrolled {
+            padding: 0.7rem 5%;
+            background-color: rgba(15, 15, 18, 0.98);
+            box-shadow : 0 5px 20px rgba(0, 229, 255, 0.1);
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.08) rotate(2deg);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        nav ul li::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            bottom: 0;
+            right: 50%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav ul li:hover::after {
+            width: 80%;
+            right: 21%;
+        }
+
+        .social a {
+            margin-left: 15px;
+            font-size: 1.3rem;
+            color: #ddd;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .discord-link {
+            color: #f29d58 !important;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            height: 100vh;
+            max-height: 600px;
+            background: linear-gradient(rgba(15, 15, 18, 0.7), rgba(15, 15, 18, 0.7)), 
+                        url('/img/banner.png') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+
+        .banner-overlay {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .banner-overlay h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(166, 89, 0, 0.5);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-BLACK: 0 0 20px rgba(166, 108, 0, 0.5);
+            }
+            50% {
+                text-BLACK: 0 0 40px rgba(166, 108, 0, 0.8);
+            }
+        }
+
+        .banner-overlay p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .page-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title h2::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        /* Law Buttons */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .law-btn {
+            background: linear-gradient(135deg, rgba(218, 201, 121, 0.05), rgba(218, 201, 121, 0.02));
+            color: white;
+            border: 1px solid rgba(255, 174, 0, 0.2);
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: bold;
+            min-width: 200px;
+            text-align: center;
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .law-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(166, 89, 0, 0.3);
+            background: rgba(255, 174, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .law-btn.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+            color: #000;
+        }
+
+        /* Law Sections */
+        .law-section {
+            display: none;
+            background: linear-gradient(135deg, rgba(34, 30, 26, 0.95), rgba(28, 25, 20, 0.9));
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 153, 0, 0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .law-section.active {
+            display: block;
+        }
+
+        .law-section h2 {
+            color: var(--primary-light);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .law-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), transparent);
+            border-radius: 3px;
+        }
+
+        /* Collapse */
+        .collapse-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .collapse-btn {
+            background: linear-gradient(135deg, rgba(34, 30, 26, 0.95), rgba(28, 24, 20, 0.9));
+            color: white;
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            padding: 1.2rem 1.5rem;
+            width: 100%;
+            text-align: right;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .collapse-btn:hover {
+            background: linear-gradient(135deg, rgba(38, 34, 30, 0.95), rgba(33, 29, 25, 0.9));
+            border-color: var(--primary-color);
+            transform: translateX(-5px);
+        }
+
+        .collapse-btn::after {
+            content: '+';
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .collapse-btn.active {
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.1), rgba(196, 147, 102, 0.1));
+            border-color: var(--primary-color);
+        }
+
+        .collapse-btn.active::after {
+            content: '−';
+            transform: rotate(180deg);
+        }
+
+        .collapse-content {
+            background: rgba(12, 11, 10, 0.8);
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 123, 0, 0.1);
+            border-top: none;
+        }
+
+        .collapse-content.show {
+            max-height: 5000px;
+        }
+
+        .collapse-content-inner {
+            padding: 2rem;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-right: 0;
+        }
+
+        li {
+            position: relative;
+            padding-right: 2rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+        }
+
+
+        p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .note {
+            background: rgba(255, 136, 0, 0.1);
+            padding: 1.5rem;
+            border-right: 5px solid var(--warning-color);
+            margin: 2rem 0;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .note strong {
+            color: var(--warning-color);
+            display: block;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid rgba(255, 153, 0, 0.2);
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.5), rgba(15, 15, 15, 0.5));
+        }
+
+        .footer p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(255, 153, 0, 0.1);
+            z-index: 999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(255, 153, 0, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-banner {
+                max-height: 500px;
+            }
+
+            .banner-overlay h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            nav {
+                margin: 1.5rem 0;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .social {
+                margin-top: 1rem;
+            }
+
+            .banner-overlay h1 {
+                font-size: 2.2rem;
+            }
+
+            .banner-overlay p {
+                font-size: 1.1rem;
+            }
+
+            .law-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .law-section {
+                padding: 1.5rem;
+            }
+
+            .scroll-top {
+                width: 45px;
+                height: 45px;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="logo">
+            <img src="https://i.imgur.com/ZB8L7Rn.jpeg" alt=" LIFE M  Logo" class="logo-img">
+        </div>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href='/'>الرئيسية</a></li>
+                <li><a href='/store/store'>المتجر</a></li>
+                <li><a href='/rules/rules'>القوانين</a></li>
+                <li><a href='/apply/apply'>التقديمات</a></li>
+            </ul>
+        </nav>
+        <div class="social">
+            <a href="https://discord.gg/https://discord.gg/zAJujSGab3" class="discord-link"><i class="fab fa-discord"></i></a>
+            <a href="https://youtube.com/@blackhv1"><i class="fab fa-youtube"></i></a>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="banner-overlay">
+            <h1>قوانين السيرفر</h1>
+            <p>اقرأ القوانين بعناية للاستمتاع بتجربة لعب عادلة وممتعة</p>
+        </div>
+        <video class="bg-video" autoplay muted loop playsinline poster="/img/video-fallback.jpg">
+         <source src="/img/THE DEAL _ INDUSTREETS RP (LOADING SCREEN) - GTA V  [4K] - Trim.mp4" type="video/mp4">
+        </video>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h2><i class="fa-solid fa-book"></i> قوانين السيرفر</h2>
+            <p>يمكنك قراءة القوانين بحسب تصنيفها</p>
+        </div>
+
+        <!-- Law Buttons -->
+        <div class="buttons-container">
+            <button class="law-btn active" onclick="showLawSection('server-laws')">
+                <i class="fa-solid fa-city"></i> Server Rules
+            </button>
+            <button class="law-btn" onclick="showLawSection('police-laws')">
+                <i class="fas fa-shield-alt"></i> Police Rules
+            </button>
+            <button class="law-btn" onclick="showLawSection('crime-laws')">
+                <i class="fas fa-skull"></i> Crime Rules
+            </button>
+        </div>
+
+        <!-- Server Laws Section -->
+        <div id="server-laws" class="law-section active">
+            <h2><i class="fa-solid fa-city"></i> قوانين المدينة</h2>
+            
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">اساسية</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يمنع دخول السيرفر من اي جهاز اخر غير الجهازك الخاص بك مثل (اجهزة المقاهي/مراكز توفر اجهزة للعب الجماعي/مقهى انترنت)</li>
+                            <li>يمنع التحدث بالسياسة والاعراض والدين وأيضا المضايقات</li>
+                            <li>يمنع الكلام المشفر بجميع انواعه بمعنى (أي كلام له أكثر من معنى/يفهم بشكل سلبي)</li>
+                            <li>يمنع استخدام أدوات الغش كـ(القلتشات/الثغرات/استغلال أوامر الشات/الخ)</li>
+                            <li>يمنع استخدام اي جرافيكس او برنامج خارجي او ملفات تساعد او تسهل طريقة اللعب</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الحياة الواقعية - RP</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يجب عليك تقمص الشخصية داخل RP كأنك في الواقع سواء كانت شخصيتك: مسعف، محامي، عسكري، عصابه، مواطن سواءً (شاب/مسن)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الحياة الجديدة</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>في حال اغمائك لا يمكنك (الكلام/الحركة/فعل اي شيء)</li>
+                            <li>عند (الموت/التحلل) يجب عليك نسيان الاشخاص المتسببين بذلك فقط</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الباور قيمنق - PowerGaming</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يمنع استخدام الوسائل غير موجودة في اللعبة للحصول على ميزة أو عدم التوافق مع العالم بطريقة معقولة وبشكل واقعي</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">تقدير الحياة - NWL</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يجب عليك تقدير موقفك في اي حالة كنت متواجد فيها</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الخوف على الحياة - NVL</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يجب عليك الخوف على حياتك بشكل واقعي عندما تتعرض للتهديد بأسلحة سواء (نارية/بيضاء)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">التواصل الغير شرعي - Meta Gaming</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يمنع (التواصل/استخدام اي معلومة تحصل عليها من خارج RP) سواء من (بث/دسكورد/مقطع باليوتيوب/الخ)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">القتل العشوائي - RDM</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يمنع القتل العشوائي دون (سبب/تهديد/عداوة)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">القتل بالمركبة - VDM</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يمنع استخدام المركبة كـ سلاح</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الكاركتر</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يجب وضع اسم واقعي للكرتر</li>
+                            <li>يجب كتابة اسم الكاركتر باللغة الأنجليزية</li>
+                            <li>يمنع تكرار الأساميي بين الكركترات</li>
+                            <li>يمنع ترابط شخصيتك الاولى، بالشخصية الثانية</li>
+                            <li>يمنع تقليد الكركترات والاسماء الموجوده بالسيرفر بأي طريقة كانت</li>
+                            <li>يجب عليك تقمص شخصيتك مع الكل حتى ولو خويك بمعنى لو انك عسكري و خويك مجرم م تتساهل معه ابداً</li>
+                            <li>في حال عندك شخصيه وبتغير الصوت حقها في اي برنامج يجب ان الصوت يبقى ثابت على هذي الشخصيه</li>
+                            <li>يجب الالتزام بالذوق العام في الملابس بشكل كامل</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">عام</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يمنع (التحدث/التلميح) عن أمور خارج الرول بلاي</li>
+                            <li>يمنع الكتابة خارج الرول بلاي في جميع التطبيقات مثل توتير</li>
+                            <li>يمنع الكذب بالمسطلحات التالية (سحر/باخذ حبه/صداع/الخ)</li>
+                            <li>يمنع الاعتداء على المدنيين ويجب ان تعتبره مواطن ويتم تطبيق القوانين عليه</li>
+                            <li>يجب عليك تقدير قيمة مركبتك والقيادة بشكل سليم وتجنب صدم الاخرين</li>
+                            <li>يمنع طلب تعويض في حال خسرت (فلوسك/أسلحتك/اغراضك) بسبب (التحلل/نقلك إلى المستشفى)</li>
+                            <li>يمنع تكوين عداوة على اسباب تافهه مثل (الضرب بالايدي بسبب مشادة كلاميه/شخص صدمك بالمركبه و هرب/الخ)</li>
+                            <li>يمنع (الترصد/قتل اللاعب) أكثر من مرة متتالية بدون سبب</li>
+                            <li>يمنع الشخننة بجميع اشكالها وانواعها</li>
+                            <li>يمنع إهانة اي لاعب بعد قتله</li>
+                            <li>يمنع على إي لاعب حرق او تفجير جثة ونقلها</li>
+                            <li>يمنع طلب الخدمات المتاحة بالجوال بقصد (الخطف/القتل/السرقة/بغير الاستفادة من الخدمة/الخ)</li>
+                            <li>يمنع التعرض للمسعفين الا في حال تعرض لك</li>
+                            <li>يمنع لبس الملابس الجيشية والعسكرية ومن ضمنها الحزام العسكري</li>
+                            <li>يمنع (إرتداء/إستعمال) اي خوذة اثناء مشاركتك في اي طلق ناري</li>
+                            <li>يمنع تغيير ملامح وجهك او شعرك بعد قيامك بعملية إجرامية</li>
+                            <li>يمنع حمل شخصين في نفس الوقت</li>
+                            <li>يمنع (توزيع/تسليم) الفلوس بين اللاعبين بمبالغ كبيرة (10 الاف فما فوق)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">Warn and Banned System</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <p>ماهو الـ Warn؟</p>
+                        <ul>
+                            <li>هو تحذير بسبب ارتكاب مخالفة احد قوانين المدينة</li>
+                        </ul>
+                        <p>متى تحصل على Warn؟</p>
+                        <ul>
+                            <li>مخالفة القوانين المدينة = x1 Warn</li>
+                        </ul>
+                        <p>المخالفة حسب الـ Warn؟</p>
+                        <ul>
+                            <li>Warn 1 : Banned 6-12 Hours</li>
+                            <li>Warn 2 : Banned 1 Day + 4 Point</li>
+                            <li>Warn 3 : Banned 3 Days + 10 Point</li>
+                            <li>Warn 4 : Banned 7 Days + reavtive + 15 Point</li>
+                            <li>Warn 5 : Final Banned with the right to request a chance after each month + 30 Point</li>
+                            <li>Warn 6 = Final Banned</li>
+                        </ul>
+                        <p>طريقة ازالة الـ Warn؟</p>
+                        <ul>
+                            <li>بعد مرور (30 يوم) وما حصلت (اي Warn ثاني) = يشيلها النظام تلقائياً</li>
+                            <li>اي (Warn يجيك) خلال الـ (30 يوم) = يتصفر العداد ويرجع يحسب 30 يوم ثانية</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>ملاحظة:</strong>
+                <ul>
+                    <li>يحق للرقابه المحاسبه على جميع الاخطاء حتى لو لم تكن ضمن القوانين</li>
+                    <li>لا يحق لك مخالفة القوانين (حتى لو رأيت شخص يخالفها قم بمجارته بالاحداث والاستكمال معه حتى النهاية) بعد ذلك قم برفع شكوى في الدسكورد</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Police Laws Section -->
+        <div id="police-laws" class="law-section">
+            <h2><i class="fas fa-shield-alt"></i> قوانين الشرطة</h2>
+            
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">أساسية</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يجب عليك في حال تسجيل الدخول (التواجد بالموجة)</li>
+                            <li>يجب عليك احترام انظمة السير وعدم قطع اي اشارة الا في حال وجود حالة طارئة (يجب تشغيل السفتي)</li>
+                            <li>احترام وطاعة الرتب الاعلى منك</li>
+                            <li>يمنع التسلط على العسكر الاقل منك رتبة</li>
+                            <li>يمنع التسلط على اي شخص</li>
+                            <li>يمنع الحقد على اي شخص سواء (عصابة/مواطن)</li>
+                            <li>يمنع توصيل الاشخاص بمركبات حكومية</li>
+                            <li>لا يحق لك (بيع/توزيع) الممتلكات الحكومية</li>
+                            <li>في حال تم اهانتك من قبل المتهم يحق لك رفض (الكفالة وطلب محامي)</li>
+                            <li>يحق للمواطن طلب مقابلة رتبة عالية اذا كان متواجد</li>
+                            <li>يمنع كلبشة الشخص وهو مسقط</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الذهاب الى بلاغ</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يمنع الذهاب الى بلاغ الا بعد اخذ الاذن من (Dispatch) الا في حال تم توجيهك مسبقا الى المنطقة</li>
+                            <p>شرح نظري</p>
+                            <li>في حال تم توجيهك مسبقا الى المنطقة: تقول من (وحدتك) الى Dispatch انا متوجة الى اخر (نوع البلاغ)</li>
+                            <li>في حال لم يتم توجيهك مسبقا: تقول من (وحدتك) الى Dispatch تسمح لي بالتوجة الى اخر (نوع البلاغ)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الاستيقاف المروري</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <p>ماهو الاستيقاف المروري</p>
+                        <ul>
+                            <li>هو استيقاف الشخص بسبب مخالفه مرورية</li>
+                        </ul>
+                        <p>امثلة على المخالفات المرورية الموجبة للتوقيف</p>
+                        <ul>
+                            <li>قطع اشارة</li>
+                            <li>عكس سير</li>
+                            <li>قيادة متهورة</li>
+                            <li>الخ</li>
+                        </ul>
+                        <p>شرح نظري</p>
+                        <ul>
+                            <li>تشغيل Code 2</li>
+                            <li>تشغيل Code 3</li>
+                            <li>الوقوف خلف المركبة (بزاوية 40 درجة)</li>
+                            <li>طلب من المواطن ايقاف المحرك</li>
+                            <li>تبليغ Dispatch: نوع البلاغ + نوع المركبة + لون المركبة + اخر 3 ارقام من لوحة المركبة + الموقع + السبب</li>
+                            <li>الذهاب الى المواطن</li>
+                            <li>تعرف بنفسك</li>
+                            <li>تذكر Badge Number حقك</li>
+                            <li>تذكر سبب استيقافه</li>
+                            <li>طلب الهوية والرخصة</li>
+                            <li>تقول له عطني سبب مقنع يخليك تسوي المخالفة</li>
+                            <li>تعطية المخالفة</li>
+                            <li>طلب منه عدم تكرارها</li>
+                            <li>تقول له في حال (طفيت السفتي) يمديك تحرك</li>
+                            <li>الرجوع الى المركبة</li>
+                            <li>تبليغ Dispatch: تم التعامل مع اخر حالة استيقاف مروري</li>
+                            <li>تطفي السفتي</li>
+                        </ul>
+                        <div class="note">
+                            <strong>ملاحظة:</strong>
+                            <ul>
+                                <li>في حال الهروب تتحول الى مطاردة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">الاستيقاف الجنائي</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>لا يحق لك الـ(سجن / كلبشة) الا في حال (وجود بلاغ / حيازة ممنوعات)</li>
+                            <p>امثلة على المخالفات الجنائية الموجبة للتوقيف</p>
+                            <li>وجود بلاغ</li>
+                            <li>اشتباه</li>
+                            <li>الخ</li>
+                            <p>شرح نظري</p>
+                            <li>تبليغ Dispatch: نوع البلاغ + نوع المركبة + حالة التعميم على المركبة + الموقع + طلب وحدات دعم + اطلب الاذن بالاستيقاف الجنائي</li>
+                            <li>تشغيل Code 2</li>
+                            <li>تشغيل Code 3</li>
+                            <li>الوقوف خلف المركبة (بزاوية 40 درجة)</li>
+                            <li>طلب من المواطن ايقاف المحرك</li>
+                            <li>بعد وصول وحدات الدعم</li>
+                            <li>النزول من المركبة</li>
+                            <li>رفع السلاح على الشخص</li>
+                            <li>طلب النزول مع رفع اليد</li>
+                            <li>القاء القبض على الشخص</li>
+                            <li>ذكر سبب القبض</li>
+                            <li>ذكر الفعل الجنائي</li>
+                            <li>ذكر حقوقة الشخصية</li>
+                            <li>ذكر حقوق LSPD</li>
+                            <li>ذكر حقوقة القانونية</li>
+                            <li>ادخال الشخص الى المركبة</li>
+                            <li>طلب من وحدة الدعم تفتيش المركبة</li>
+                            <li>الوقوف خلف المركبة مع رفع السلاح</li>
+                            <li>وحدة الاسناد تفتح المركبة بعد 3 ثواني</li>
+                            <li>تبليغ Dispatch: تم التعامل مع اخر حالة استيقاف جنائي</li>
+                        </ul>
+                        <div class="note">
+                            <strong>ملاحظة:</strong>
+                            <ul>
+                                <li>في حال الهروب تتحول الى مطاردة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">المطاردة</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <p>شروط المطاردة</p>
+                        <ul>
+                            <li>يجب وجود سبب واضح للمطاردة</li>
+                            <li>يجب تفعيل السفتي والسيارة</li>
+                            <li>يجب إبلاغ Dispatch بالمطاردة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">القاء القبض</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <p>ماهو القاء القبض</p>
+                        <ul>
+                            <li>هو القاء القبض على متهم في قضية ما</li>
+                        </ul>
+                        <p>شرح نظري</p>
+                        <ul>
+                            <li>تكلبشة</li>
+                            <li>تقول له تم القبض عليك من شرطة LSPD</li>
+                            <li>تقول له تهمته</li>
+                            <li>تقول له حقوقه + اي شي يقوله راح ينقلب ضده</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">التفاوض</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <p>ماهو التفاوض</p>
+                        <ul>
+                            <li>هو عملية تواصل بين الشرطة والمجرمين وتهدف إلى الوصول (لحل سلمي/تقليل الخسائر)</li>
+                        </ul>
+                        <p>من يكون المفاوض</p>
+                        <ul>
+                            <li>اكبر رتبة موجودة</li>
+                            <li>في حال عدم وجود رتبة: يتم ترشيح مفاوض</li>
+                        </ul>
+                        <p>شروط التفاوض</p>
+                        <ul>
+                            <li>يجب على المفاوض تقدير حياة الرهينة وتلبية مطالب الخاطفين الممكنة</li>
+                            <li>يتم تقدير الحالة من المفاوض اذا الحالة قوية مرة له الحق بـ التساهل في بعض الطلبات (حسب ما يراه مناسب)</li>
+                        </ul>
+                        <p>طلبات المجرمين الممكنة</p>
+                        <ul>
+                            <li>طلب خروج امن</li>
+                            <li>طلب هروب امن</li>
+                            <li>اللي تخص هروبه بشكل عام</li>
+                        </ul>
+                        <p>طلبات المجرمين المرفوضة</p>
+                        <ul>
+                            <li>طلب التحكم في الوحدات</li>
+                            <li>طلب اخراج احد من السجن</li>
+                            <li>طلب عتاد عسكري</li>
+                            <li>طلب فلوس</li>
+                            <li>الطلبات القوية بشكل عام</li>
+                        </ul>
+                        <p>طلبات الشرطة الممكنة</p>
+                        <ul>
+                            <li>عكس السير لمدة 3 مرات</li>
+                            <li>ممنوع تعريض حياة المواطنين للخطر</li>
+                            <li>ممنوع القفز</li>
+                            <li>طلبات تخص المطاردة بشكل عام</li>
+                        </ul>
+                        <div class="note">
+                            <strong>ملاحظة:</strong>
+                            <ul>
+                                <li>في حال مخالفة احد طلبات الشرطة يفشل الهروب الامن</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note">
+                <strong>ملاحظة:</strong>
+                <ul>
+                    <li>يحق للقيادة المحاسبه على جميع الاخطاء حتى لو لم تكن ضمن القوانين</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Crime Laws Section -->
+        <div id="crime-laws" class="law-section">
+            <h2><i class="fas fa-skull"></i> قوانين الاجرام</h2>
+            
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">قوانين الاجرام</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>يجب عليك فهم معنى الحياة الواقعية سواء كنت مجرم او رهينة وذلك بقياسها بالحياة الواقعية</li>
+                            <li>يمنع الاتفاق مع اي شخص ليصبح رهينة</li>
+                            <li>مدة رهن الرهينة (20 د) الا في حال بدأ السيناريو يلغى الوقت</li>
+                            <li>يمنع المتاجرة بالممنوعات في المناطق الامنه و يمنع النصب والاحتيال في المناطق الامنه</li>
+                            <li>يمنع سرقة المواطن الا بسبب وجود عداوه واثبات العداوه باكثر من موقف (3 مواقف وتكون مثبته بالمقاطع)</li>
+                            <li>حد المجموعات او العائلات المسموح فقط 10 اشخاص</li>
+                            <li>يمنع تحالف العصابات ضد الداخلية او ضد مجموعة او عصابة اخرى باستثناء السرقة ويجب الالتزام بعدد السرقة</li>
+                            <li>يمنع منعا باتا خطف رهينه بغاية التوجه للسجن والتفاوض مع العساكر لاطلاق سراح اي سجين</li>
+                            <li>يمنع الاعتداء على مفاوض الشرطة في السيناريو ويمنع الاعتداء على مفاوض المجرمين</li>
+                            <li>يمنع مقاومة السلاح الناري بسلاح ابيض مهما كانت الحاله + يمنع مقاومة اي سلاح ثقيل بسلاح خفيف مثل الجلوك</li>
+                            <li>يمنع اطلاق النار او خطف العسكري في اي قضية مرورية</li>
+                            <li>يمنع منعاً باتاً مشاركة الرهينة للخاطفين في نص السيناريو</li>
+                            <li>يمنع تقليد ملابس احد العصابات</li>
+                            <li>يمنع الخطف والتهديد في حال وجود مواطن او اثنين من المدنيين او اكثر</li>
+                            <li>يمنع التعدي او اختطاف سائق السطحه او طلب تاكسي او عسكري او ميكانيكي او محامي او اي شخص في اي وظيفه حكوميه</li>
+                            <li>يُمنع على إي فرد او جماعة السرقة ثم الانتظار لفترة في نفس الموقع سواء للتفاوض او غيره</li>
+                            <li>يمنع منعا باتا تدبيل الراديو اثناء اي عمليه اطلاق نار</li>
+                            <li>يمنع منعاً باتاً تبادل اطلاق النار داخل</li>
+                            <li>يمنع منعا باتا طلب على الرهينه اي مبلغ مادي ويحق لك طلب واحد على كل رهينة</li>
+                            <li>في حال تم اسقاطك يمنع تحديث او اعطاء كول اوت ب اي طريقة كانت</li>
+                            <li>يجب عليك قبل بدأ السرقة التخطيط لها ووضع لها خطة محكمة</li>
+                            <li>حد افراد العصابة داخل السيرفر 20 عضو فقط</li>
+                            <li>يمنع افتعال فايت دون سبب وقد تصل عقوبتها</li>
+                            <li>الحد الأعلى للرهائن هو 3 رهائن فقط لجميع السرقات ويمنع منعًا باتًا الزيادة عن هذا العدد</li>
+                            <li>يُيمنع منعاً باتاً في حال علاج شخص بالميدكت خطفه او اسقاطه مره اخرى</li>
+                            <li>يمنع استخدام أي ايموت في أي حالة شوت فاير بأي شكل من الأشكال</li>
+                            <li>اثناء عملية النصب يمنع منعًا باتًا الحلف مهما كان السبب</li>
+                            <li>لايحق لك قتل الشخص بعد ان تنصب عليه بحجة النسيان</li>
+                            <li>في حال نصب عليك شخص يحق لك قتله بشكل مباشر واخذ الغرض الذي تم الاتفاق عليه، ولا يحق لك اخذ اي غرض ثاني او يحقلك اخذ شي بنفس القيمة</li>
+                            <li>يمنع منعا باتا سرقة السيارات الخاصة باي شكل من الاشكال</li>
+                            <li>يمنع منعا باتا سرقة الهيلي باي شكل من الاشكال</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collapse-container">
+                <button class="collapse-btn" onclick="toggleCollapse(this)">تسلسل السرقات</button>
+                <div class="collapse-content">
+                    <div class="collapse-content-inner">
+                        <ul>
+                            <li>Store Robbery - Police (4-5) | Criminals (1-3)</li>
+                            <li>ATM Robbery - Police (3-5) | Criminals (1-3)</li>
+                            <li>House Robbery - Police (4-6) | Criminals (1-4)</li>
+                            <li>Police Staff house - Police (5-7) | Criminals (2-5)</li>
+                            <li>DigitalDen Robbery - Police (5-7) | Criminals (2-2)</li>
+                            <li>Laundromat Robbery - Police (5-7) | Criminals (2-5)</li>
+                            <li>Cash Exchange Robbery - Police (5-8) | Criminals (3-6)</li>
+                            <li>Maze Bank - Police (10-12) | Criminals (5-10)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>جميع الحقوق محفوظة © LIFE M  2025</p>
+    </footer>
+
+    <script>
+        // Hide loading screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.querySelector('.loading-screen').classList.add('hidden');
+            }, 500);
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Show law section
+        function showLawSection(sectionId) {
+            const sections = document.querySelectorAll('.law-section');
+            const buttons = document.querySelectorAll('.law-btn');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.closest('.law-btn').classList.add('active');
+        }
+
+        // Toggle collapse
+        function toggleCollapse(button) {
+            const content = button.nextElementSibling;
+            const allButtons = document.querySelectorAll('.collapse-btn');
+            const allContents = document.querySelectorAll('.collapse-content');
+            
+            allButtons.forEach(btn => {
+                if (btn !== button && btn.classList.contains('active')) {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            allContents.forEach(cont => {
+                if (cont !== content && cont.classList.contains('show')) {
+                    cont.classList.remove('show');
+                }
+            });
+            
+            button.classList.toggle('active');
+            content.classList.toggle('show');
+        }
+
+        // Animate sections on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Console easter egg
+        console.log('%cLIFE M ', 'color: #ff9100; font-size: 40px; font-weight: bold; text-BLACK: 2px 2px 4px rgba(0,0,0,0.5);');
+        console.log('%cمرحباً بك في سيرفر LIFE M ', 'color: #ff9100; font-size: 16px;');
+        console.log('%cانضم إلينا على Discord: https://discord.gg/https://discord.gg/zAJujSGab3', 'color: #5865F2; font-size: 14px;');
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر LIFE M - سيرفر فايف إم</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <div class="logo">
+        <img src="https://i.imgur.com/ZB8L7Rn.jpeg" alt="LIFE M Logo" class="logo-img">
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href='/'>الرئيسية</a></li>
+                <li><a href='/store/store'>المتجر</a></li>
+                <li><a href='/rules/rules'>القوانين</a></li>
+                <li><a href='/apply/apply'>التقديمات</a></li>
+    
+             </ul>
+            </nav>
+
+    <div class="header-actions">
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="store-hero">
+    <div class="hero-content">
+        <h1>متجر LIFE M</h1>
+        <p>اشتر أفضل المشاريع، السيارات والأدوار في سيرفر فايف إم</p>
+    </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="store-categories">
+    <div class="categories-tabs">
+        <button class="tab-btn active" data-category="all">الكل</button>
+        <button class="tab-btn" data-category="projects">المشاريع</button>
+        <button class="tab-btn" data-category="vehicles">السيارات</button>
+        <button class="tab-btn" data-category="houses">المنازل</button>
+        <button class="tab-btn" data-category="roles">الشخصيات</button>
+        <button class="tab-btn" data-category="packages">الباقات</button>
+    </div>
+</section>
+
+<!-- ================= STORE ITEMS ================= -->
+<section class="store-items">
+<div class="store-container">
+
+<!-- مشروع -->
+<div class="item-card" data-category="projects" data-id="res1">
+    <div class="item-image" style="background-image:url('/img/res.svg')"></div>
+    <div class="item-details">
+        <h3>مشروع مطعم</h3>
+        <p class="item-description">امتلك مشروع مطعم بدخل يومي</p>
+        <div class="item-price"><span>25</span>$</div>
+        <div class="item-actions">
+            <button class="btn btn-primary add-to-cart">إضافة للسلة</button>
+        </div>
+    </div>
+</div>
+
+<!-- سيارة -->
+<div class="item-card" data-category="vehicles" data-id="car1">
+    <div class="item-image" style="background-image:url('/img/car.png')"></div>
+    <div class="item-details">
+        <h3>دوج تشارجر</h3>
+        <p class="item-description">سيارة رياضية قوية</p>
+        <div class="item-price"><span>30</span>$</div>
+        <div class="item-actions">
+            <button class="btn btn-primary add-to-cart">إضافة للسلة</button>
+        </div>
+    </div>
+</div>
+
+<!-- منزل -->
+<div class="item-card" data-category="houses" data-id="house1">
+    <div class="item-image" style="background-image:url('/img/hose.jpg')"></div>
+    <div class="item-details">
+        <h3>منزل خاص</h3>
+        <p class="item-description">منزل بموقع مميز</p>
+        <div class="item-price"><span>25</span>$</div>
+        <div class="item-actions">
+            <button class="btn btn-primary add-to-cart">إضافة للسلة</button>
+        </div>
+    </div>
+</div>
+
+<!-- شخصية -->
+<div class="item-card" data-category="roles" data-id="role1">
+    <div class="item-image" style="background-image:url('/img/gta.png')"></div>
+    <div class="item-details">
+        <h3>شخصية إضافية</h3>
+        <p class="item-description">إضافة شخصية جديدة</p>
+        <div class="item-price"><span>10</span>$</div>
+        <div class="item-actions">
+            <button class="btn btn-primary add-to-cart">إضافة للسلة</button>
+        </div>
+    </div>
+</div>
+
+<!-- باقة -->
+<div class="item-card" data-category="packages" data-id="pack1">
+    <div class="item-image" style="background-image:url('/img/mal.svg')"></div>
+    <div class="item-details">
+        <h3>باقة المليونير</h3>
+        <p class="item-description">فيلا + سيارات + فلوس</p>
+        <div class="item-price"><span>100</span>$</div>
+        <div class="item-actions">
+            <button class="btn btn-primary add-to-cart">إضافة للسلة</button>
+        </div>
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- ================= CART / PAYPAL ================= -->
+<section class="checkout-section">
+<div class="checkout-container">
+<div class="cart-summary">
+
+<h3>🛒 سلة المشتريات</h3>
+
+<div class="cart-items">
+    <div class="empty-cart">
+        <p>السلة فارغة</p>
+    </div>
+</div>
+
+<div class="cart-total">
+    <p>المجموع: <span>0</span> $</p>
+    <div id="paypal-button-container"></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+<p>© 2025 LIFE M</p>
+</footer>
+
+<!-- ================= PAYPAL SDK ================= -->
+<script src="https://www.paypal.com/sdk/js?client-id=AZt2N7zal58_fUXKM7mz3g2RlNYLVBSDdP_YUo1ax-wphGsBI8DwugC7vF8WCpukbtKrCOE4Mil3d72V&currency=USD"></script>
+
+<!-- ================= STORE SCRIPT ================= -->
+<script src="store.js"></script>
+
+</body>
+</html>

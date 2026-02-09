@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقديم الوظائف - LIFE M </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+    :root {
+      --primary-color: #ff9100;      
+     --primary-dark: #ff9100;       
+     --primary-light: #ff9100;      
+    
+     --bg-dark: #0A0A0A;          
+     --bg-darker: #050505;          
+     --card-bg: #141517;           
+    
+     --border-color: #1E2A2C;      
+    
+     --text-light: #FFFFFF;         
+     --text-muted: #A8B0B3;         
+        }
+
+    body {
+        background-color: var(--bg-dark);
+        color: var(--text-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Loading Screen */
+    .loading-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    }
+
+    .loading-screen.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .loader {
+        width: 60px;
+        height: 60px;
+        border: 4px solid rgba(255, 136, 0, 0.2);
+        border-top-color: var(--primary-color);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    /* Header */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 5%;
+        background-color: rgba(15, 15, 18, 0.95);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border-color);
+        backdrop-filter: blur(10px);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    header.scrolled {
+        padding: 0.7rem 5%;
+        background-color: rgba(15, 15, 18, 0.98);
+        box-shadow: 0 5px 20px rgba(255, 136, 0, 0.1);
+    }
+
+    .logo-img {
+        height: 60px;
+        width: auto;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .logo-img:hover {
+        transform: scale(1.08) rotate(2deg);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 10px;
+    }
+
+    nav ul li {
+        position: relative;
+    }
+
+    nav ul li a {
+        color: #ddd;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+        padding: 8px 16px;
+        border-radius: 8px;
+        display: block;
+    }
+
+    nav ul li a:hover {
+        color: var(--primary-color);
+        background: rgba(255, 145, 0, 0.1);
+    }
+
+    nav ul li::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background: var(--primary-color);
+        bottom: 0;
+        right: 50%;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    nav ul li:hover::after {
+        width: 80%;
+        right: 10%;
+    }
+
+    .social a {
+        margin-left: 15px;
+        font-size: 1.3rem;
+        color: #ddd;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .social a:hover {
+        color: var(--primary-color);
+        transform: translateY(-3px) scale(1.1);
+    }
+
+    .discord-link {
+        color: #f29158 !important;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+        height: 100vh;
+        max-height: 600px;
+        background: linear-gradient(rgba(15, 15, 18, 0.7), rgba(15, 15, 18, 0.7)), 
+                    url('/img/THE\ DEAL\ _\ INDUSTREETS\ RP\ \(LOADING\ SCREEN\)\ -\ GTA\ V\ \ [4K]\ -\ Trim.mp4') no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        margin-top: 80px;
+    }
+
+    .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+    .hero-banner::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+        pointer-events: none;
+    }
+
+    .banner-overlay {
+        position: relative;
+        z-index: 2;
+        padding: 20px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .banner-overlay h1 {
+        font-size: 3.5rem;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        text-shadow: 0 0 30px rgba(166, 66, 0, 0.5);
+        animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+        0%, 100% {
+            text-shadow: 0 0 20px rgba(166, 66, 0, 0.5);
+        }
+        50% {
+            text-shadow: 0 0 40px rgba(166, 66, 0, 0.5);
+        }
+    }
+
+    .banner-overlay p {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 800px;
+        line-height: 1.8;
+    }
+
+    /* Page Content */
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+    }
+
+    .page-title {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .page-title h2 {
+        font-size: 2.8rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    .page-title h2::after {
+        content: '';
+        position: absolute;
+        width: 150px;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 3px;
+    }
+
+    .page-title p {
+        color: var(--text-muted);
+        font-size: 1.2rem;
+        margin-top: 2rem;
+    }
+
+    /* Jobs Grid */
+    .jobs-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-bottom: 4rem;
+    }
+
+    .job-card {
+        background: linear-gradient(135deg, rgba(218, 201, 121, 0.05), rgba(218, 201, 121, 0.02));
+        padding: 2.5rem;
+        border-radius: 20px;
+        width: 320px;
+        border: 1px solid rgba(255, 102, 0, 0.2);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .job-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255, 136, 0, 0.1), transparent 70%);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    .job-card:hover::before {
+        opacity: 1;
+        animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .job-card::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
+        transition: left 0.7s ease;
+    }
+
+    .job-card:hover::after {
+        left: 100%;
+    }
+
+    .job-card:hover {
+        transform: translateY(-15px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(166, 66, 0, 0.3);
+        border-color: var(--primary-color);
+    }
+
+    .job-icon {
+        font-size: 4rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        filter: drop-shadow(0 5px 10px rgba(166, 66, 0, 0.5));
+        position: relative;
+        z-index: 1;
+    }
+
+    .job-card:hover .job-icon {
+        transform: scale(1.2) rotateY(360deg);
+    }
+
+    .job-card h3 {
+        color: var(--primary-color);
+        font-size: 1.6rem;
+        margin-bottom: 1rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .job-card p {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        margin-bottom: 2rem;
+        line-height: 1.7;
+        position: relative;
+        z-index: 1;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: var(--bg-dark);
+        border: none;
+        padding: 12px 28px;
+        font-size: 1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        font-weight: bold;
+        box-shadow: 0 5px 15px rgba(166, 66, 0, 0.3);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .btn:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(166, 75, 0, 0.5);
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .modal.active {
+        display: flex;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .modal-content {
+        background: linear-gradient(135deg, rgba(20, 20, 20, 0.98), rgba(15, 15, 15, 0.98));
+        padding: 3rem;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 600px;
+        border: 2px solid var(--primary-color);
+        box-shadow: 0 20px 60px rgba(166, 66, 0, 0.5);
+        animation: slideUp 0.4s ease;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    @keyframes slideUp {
+        from { 
+            opacity: 0; 
+            transform: translateY(30px);
+        }
+        to { 
+            opacity: 1; 
+            transform: translateY(0);
+        }
+    }
+
+    .modal-content::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .modal-content::-webkit-scrollbar-track {
+        background: rgba(0, 229, 255, 0.1);
+        border-radius: 10px;
+    }
+
+    .modal-content::-webkit-scrollbar-thumb {
+        background: var(--primary-color);
+        border-radius: 10px;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid rgba(255, 136, 0, 0.2);
+    }
+
+    .modal-header h3 {
+        color: var(--primary-color);
+        font-size: 1.8rem;
+        margin: 0;
+    }
+
+    .close-modal {
+        background: none;
+        border: none;
+        color: var(--primary-color);
+        font-size: 2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .close-modal:hover {
+        background: rgba(255, 153, 0, 0.1);
+        transform: rotate(90deg);
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.8rem;
+        color: var(--primary-color);
+        font-size: 1.1rem;
+        font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        background: rgba(218, 201, 121, 0.05);
+        border: 2px solid rgba(255, 166, 0, 0.2);
+        border-radius: 10px;
+        color: var(--text-light);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        background: rgba(218, 168, 121, 0.08);
+        box-shadow: 0 0 0 4px rgba(255, 123, 0, 0.1);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 2px solid rgba(255, 153, 0, 0.2);
+    }
+
+    .btn-secondary {
+        background: rgba(0, 229, 255, 0.1);
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+    }
+
+    .btn-secondary:hover {
+        background: rgba(255, 145, 0, 0.2);
+    }
+
+    /* Notification */
+    .notification {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: linear-gradient(135deg, var(--success-color), #45a049);
+        color: white;
+        padding: 1.5rem 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        z-index: 1001;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transform: translateX(400px);
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        min-width: 300px;
+    }
+
+    .notification.show {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    .notification.error {
+        background: linear-gradient(135deg, var(--error-color), #da190b);
+    }
+
+    .notification i {
+        font-size: 1.5rem;
+    }
+
+    /* Footer */
+    .footer {
+        text-align: center;
+        padding: 2rem;
+        margin-top: 4rem;
+        border-top: 2px solid rgba(255, 145, 0, 0.2);
+        background: linear-gradient(135deg, rgba(20, 20, 20, 0.5), rgba(15, 15, 15, 0.5));
+    }
+
+    .footer p {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+    /* Scroll to Top */
+    .scroll-top {
+        position: fixed;
+        bottom: 30px;
+        left: 30px;
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+        color: var(--bg-dark);
+        border: none;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease;
+        box-shadow: 0 5px 20px rgba(218, 201, 121, 0.4);
+        z-index: 999;
+    }
+
+    .scroll-top.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .scroll-top:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(218, 201, 121, 0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .hero-banner {
+            max-height: 500px;
+        }
+
+        .banner-overlay h1 {
+            font-size: 2.8rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        nav {
+            margin: 1.5rem 0;
+        }
+
+        nav ul {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0.5rem;
+        }
+
+        .social {
+            margin-top: 1rem;
+        }
+
+        .banner-overlay h1 {
+            font-size: 2.2rem;
+        }
+
+        .banner-overlay p {
+            font-size: 1.1rem;
+        }
+
+        .jobs-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .job-card {
+            width: 100%;
+        }
+
+        .modal-content {
+            padding: 2rem;
+            width: 95%;
+        }
+
+        .modal-footer {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        .notification {
+            right: 1rem;
+            left: 1rem;
+            bottom: 1rem;
+        }
+
+        .scroll-top {
+            width: 45px;
+            height: 45px;
+            bottom: 20px;
+            left: 20px;
+        }
+    }
+</style>
+
+
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTopBtn">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Header -->
+<header id="header">
+    <div class="logo">
+        <img src="https://i.imgur.com/ZB8L7Rn.jpeg" alt="lIFE M" class="logo-img">
+    </div>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href='/'>الرئيسية</a></li>
+            <li><a href='/store/store'>المتجر</a></li>
+            <li><a href='/rules/rules'>القوانين</a></li>
+            <li><a href='/applly'>التقديمات</a></li>
+        </ul>
+    </nav>
+    <div class="social">
+        <a href="https://discord.gg/https://discord.gg/zAJujSGab3" class="discord-link"><i class="fab fa-discord"></i></a>
+        <a href="https://youtube.com/@blackhv1"><i class="fab fa-youtube"></i></a>
+    </div>
+</header>
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="banner-overlay">
+        <h1>تقديم الوظائف</h1>
+        <p>انضم إلى فريقنا واصنع الفارق في المجتمع</p>
+    </div>
+    <video class="bg-video" autoplay muted loop playsinline poster="/img/video-fallback.jpg">
+        <source src="/img/THE DEAL _ INDUSTREETS RP (LOADING SCREEN) - GTA V  [4K] - Trim.mp4" type="video/mp4">
+    </video>
+</section>
+
+<!-- Main Container -->
+<div class="container">
+    <!-- Page Title -->
+    <div class="page-title">
+        <h2>الوظائف المتاحة</h2>
+        <p>اختر الوظيفة التي تناسب مهاراتك وطموحاتك</p>
+    </div>
+
+    <!-- Jobs Grid -->
+    <div class="jobs-grid">
+        <!-- Police Job -->
+        <div class="job-card">
+            <div class="job-icon">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>تقديم LSPD</h3>
+            <p>انضم إلى قوات الشرطة وكن جزءًا من حفظ الأمن والنظام في المدينة. نبحث عن أفراد ملتزمين ومحترفين.</p>
+            <button class="btn" onclick="openJobModal('police')">
+                <i class="fas fa-paper-plane"></i> قدم الآن
+            </button>
+        </div>
+
+        <!-- EMS Job -->
+        <div class="job-card">
+            <div class="job-icon">
+                <i class="fas fa-ambulance"></i>
+            </div>
+            <h3>تقديم EMS</h3>
+            <p>انضم إلى فريق الإسعاف وأنقذ الأرواح. كن بطلاً في اللحظات الحرجة وساعد المحتاجين.</p>
+            <button class="btn" onclick="openJobModal('ems')">
+                <i class="fas fa-paper-plane"></i> قدم الآن
+            </button>
+        </div>
+
+        <!-- Staff Job -->
+        <div class="job-card">
+            <div class="job-icon">
+                <i class="fas fa-users-cog"></i>
+            </div>
+            <h3>تقديم الإدارة</h3>
+            <p>انضم إلى فريق الإدارة وساعد في تنظيم السيرفر وحل مشاكل اللاعبين وتحسين تجربة اللعب.</p>
+            <button class="btn" onclick="openJobModal('staff')">
+                <i class="fas fa-paper-plane"></i> قدم الآن
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Job Application Modal -->
+<div class="modal" id="job-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">
+                <i class="fas fa-file-alt"></i> تقديم على وظيفة
+            </h3>
+            <button class="close-modal" onclick="closeModal()" title="إغلاق">
+                &times;
+            </button>
+        </div>
+
+        <form id="job-form">
+            <input type="hidden" id="job-type">
+
+            <div class="form-group">
+                <label for="character-name">
+                    <i class="fas fa-user"></i> الاسم الكامل
+                </label>
+                <input type="text" id="character-name" placeholder="أدخل اسمك الكامل" required>
+            </div>
+
+            <div class="form-group">
+                <label for="character-Age">
+                    <i class="fas fa-user"></i> العمر 
+                </label>
+                <input type="text" id="character-Age" placeholder="أدخل عمرك الحقيقي" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone-number">
+                    <i class="fas fa-clock"></i> الأوقات المتاحة للعب
+                </label>
+                <input type="text" id="phone-number" placeholder="مثال: من 5 مساءً إلى 12 منتصف الليل" required>
+            </div>
+
+            <div class="form-group">
+                <label for="discord-user">
+                    <i class="fab fa-discord"></i> Discord ID
+                </label>
+                <input type="text" id="discord-user" placeholder="أدخل Discord ID الخاص بك" required>
+            </div>
+
+            <div class="form-group">
+                <label for="application-reason">
+                    <i class="fas fa-comment-dots"></i> لماذا تريد الانضمام؟
+                </label>
+                <textarea id="application-reason" placeholder="أخبرنا لماذا أنت مناسب لهذه الوظيفة..." required></textarea>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">
+                    <i class="fas fa-times"></i> إلغاء
+                </button>
+                <button type="submit" class="btn" id="submit-btn">
+                    <i class="fas fa-paper-plane"></i> إرسال التقديم
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="notification-message">تم ارسال تقديمك بنجاح</span>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>جميع الحقوق محفوظة © LIFE M RP  2025</p>
+</footer>
+
+<script>
+    // Hide loading screen
+    window.addEventListener('load', function() {
+        setTimeout(() => {
+            document.querySelector('.loading-screen').classList.add('hidden');
+        }, 500);
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // Scroll to top button
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // Job config with separate webhooks
+    const jobConfig = {
+        police: { 
+            open: true, 
+            webhook: "https://discord.com/api/webhooks/1450882040382754919/r9mDrbzkGOAqDbMn7MVclfvPyLBSdweTa4vnvooR-kgju9zo8MIhoeJmolIUf5SPk2ka",
+            title: "LSPD",
+            color: 0x0000ff
+        },
+        ems: { 
+            open: true, 
+            webhook: "https://discord.com/api/webhooks/1450882891918737579/Vg2L04KpfqHJ7gWi-zVq183D8aIWLM5Q_kFTkn7KUQZjrGtnqMLbCpAblx024dFqy5WR",
+            title: "EMS",
+            color: 0xff0000
+        },
+        staff: { 
+            open: true, 
+            webhook: "https://discord.com/api/webhooks/1450882982310187170/djuVXh1brGPJoP4OUylLCMUpQAFP6ZuT0IsW7mJN7R5h26c5nEdbrOYXYq25rne_JVYp",
+            title: "الإدارة",
+            color: 0xdac979
+        }
+    };
+
+    // Open Job Modal
+    function openJobModal(jobType) {
+        if (!jobConfig[jobType].open) {
+            showNotification('التقديم مغلق حاليًا لهذه الوظيفة', true);
+            return;
+        }
+
+        document.getElementById('job-type').value = jobType;
+        document.getElementById('modal-title').innerHTML = `<i class="fas fa-file-alt"></i> تقديم ${jobConfig[jobType].title}`;
+        document.getElementById('job-modal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Close Modal
+    function closeModal() {
+        document.getElementById('job-modal').classList.remove('active');
+        document.getElementById('job-form').reset();
+        document.body.style.overflow = 'auto';
+    }
+
+    // Show Notification
+    function showNotification(message, isError = false) {
+        const notification = document.getElementById('notification');
+        const notificationMsg = document.getElementById('notification-message');
+        const icon = notification.querySelector('i');
+
+        notificationMsg.textContent = message;
+
+        if (isError) {
+            notification.classList.add('error');
+            icon.className = 'fas fa-exclamation-circle';
+        } else {
+            notification.classList.remove('error');
+            icon.className = 'fas fa-check-circle';
+        }
+
+        notification.classList.add('show');
+
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 5000);
+    }
+
+    // Form Submission
+    document.getElementById('job-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById('submit-btn');
+        const originalText = submitBtn.innerHTML;
+        
+        // Disable button and show loading
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+
+        const jobType = document.getElementById('job-type').value;
+        const characterName = document.getElementById('character-name').value;
+        const characterage = document.getElementById('character-Age').value;
+        const phoneNumber = document.getElementById('phone-number').value;
+        const discordUser = document.getElementById('discord-user').value;
+        const applicationReason = document.getElementById('application-reason').value;
+
+        const webhookUrl = jobConfig[jobType].webhook;
+        const jobTitle = jobConfig[jobType].title;
+        const embedColor = jobConfig[jobType].color;
+
+        // Create Discord embed
+        const embedData = {
+            embeds: [{
+                title: `🚨 طلب توظيف جديد - ${jobTitle}`,
+                color: embedColor,
+                fields: [
+                    {
+                        name: "👤 الاسم",
+                        value: characterName,
+                        inline: true
+                    },
+                    {
+                        name: "العمر🔞",
+                        value: characterage,
+                        inline: true
+                    },
+                    {
+                        name: "⏰ الأوقات المتاحة",
+                        value: phoneNumber,
+                        inline: false
+                    },
+                    {
+                        name: "💬 Discord ID",
+                        value: discordUser,
+                        inline: false
+                    },
+                    {
+                        name: "📝 سبب التقديم",
+                        value: applicationReason,
+                        inline: false
+                    }
+                ],
+                timestamp: new Date().toISOString(),
+                footer: {
+                    text: "نظام التوظيف - LIFE M "
+                },
+                thumbnail: {
+                    url: "https://i.imgur.com/AfFp7pu.png"
+                }
+            }]
+        };
+
+        // Send to Discord webhook
+        fetch(webhookUrl, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(embedData),
+        })
+        .then(response => {
+            if (response.ok) {
+                showNotification('✅ تم إرسال تقديمك بنجاح! سيتم التواصل معك قريبًا على Discord');
+                closeModal();
+            } else {
+                showNotification('❌ حدث خطأ أثناء إرسال التقديم. يرجى المحاولة مرة أخرى', true);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('❌ حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى', true);
+        })
+        .finally(() => {
+            // Re-enable button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        });
+    });
+
+    // Close modal on outside click
+    document.getElementById('job-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Close modal on ESC key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeModal();
+        }
+    });
+
+    // Animate cards on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+
+    // Observe job cards
+    document.addEventListener('DOMContentLoaded', function() {
+        const jobCards = document.querySelectorAll('.job-card');
+        
+        jobCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    });
+
+    // Console easter egg
+    console.log('%cLIFE M ', 'color: #ff9100; font-size: 40px; font-weight: bold; text-BLACK: 2px 2px 4px rgba(0,0,0,0.5);');
+    console.log('%cمرحباً بك في سيرفر LIFE M', 'color: #ff9100; font-size: 16px;');
+    console.log('%cانضم إلينا على Discord: https://discord.gg/https://discord.gg/zAJujSGab3', 'color: #5865F2; font-size: 14px;');
+</script>
+
+
+</body>
+</html>
